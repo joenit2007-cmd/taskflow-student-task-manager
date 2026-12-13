@@ -1,0 +1,7 @@
+taskflow.db
+*.db
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env

@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Student Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2 class="logo">TaskFlow.</h2>
+
+            <nav>
+                <a href="#" class="active" id="allTasksLink">Dashboard</a>
+                <a href="#" id="myTasksLink">My Tasks</a>
+                <a href="#" id="completedTasksLink">Completed</a>
+            </nav>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+
+            <p class="sidebar-footer">Stay focused. Stay productive.</p>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p>Welcome back, {{ session['username'] }}! Let's get things done.</p>
+                </div>
+
+                <div class="profile">
+                    {{ session['username'][0].upper() }}
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <h2>Organise your day, one task at a time.</h2>
+                <p>Plan your work and make progress every day.</p>
+            </section>
+
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+            </section>
+
+            <section class="task-section">
+
+                <div class="section-heading">
+                    <h2>My Tasks</h2>
+                    <span>Manage your daily activities</span>
+                </div>
+
+                <form id="taskForm" class="task-form">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter a new task..."
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        id="taskDate"
+                        required
+                    >
+
+                    <select id="taskPriority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+                    <button type="submit">Add Task</button>
+
+                </form>
+
+                <div class="task-tools">
+
+                    <div class="search-container">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search your tasks..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="sort-container">
+                        <label for="sortSelect">Sort Tasks:</label>
+
+                        <select id="sortSelect">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="priority-high">Priority: High to Low</option>
+                            <option value="priority-low">Priority: Low to High</option>
+                            <option value="deadline-early">Deadline: Earliest First</option>
+                            <option value="deadline-late">Deadline: Latest First</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <p class="empty-message">No tasks yet. Add your first task!</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
